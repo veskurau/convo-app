@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="./static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div class ="header">
+<h1>Keskustelusovellus</h1>
+</div>
+<div class ="content">
+{% if session.user_id %}
+    You are logged in.
+    {% if user_is_admin %}
+        <a href="/new">Send message</a> | <a href="/topic">Create new topic</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% else %}
+        <a href="/new">Send message</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% endif %}
+{% else %}
+    <a href="/login">Log in</a>
+{% endif %}
+</div>
+<hr>
+<div class ="lowercontent">
+    Log in
+</div>
+<p>
+<div class ="forms">
+    <form action="/login" method="POST">
+    Username: <br><input type="text" name="username" required>
+    <p>
+    Password: <br><input type="password" name="password" required>
+    <p>
+    <input type="submit" value="Log in">
+    </form>
+</div>
+If you are not registered yet, you can register <a href="/register">here</a>

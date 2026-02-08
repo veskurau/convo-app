@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="./static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div class ="header">
+<h1>Convo App</h1>
+</div>
+<div class ="content">
+{% if session.user_id %}
+    You are logged in.
+    {% if user_is_admin %}
+        <a href="/new">Send message</a> | <a href="/topic">Create new topic</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% else %}
+        <a href="/new">Send message</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% endif %}
+{% else %}
+    <a href="/login">Log in</a>
+{% endif %}
+</div>
+<hr>
+<div class ="lowercontent">
+Your search results:
+</div>
+<p>
+{% for message in messages %}
+    <strong>Message: </strong>{{ message.content }}
+    <p>
+    <small>Sender: {{ message.username }}</small>
+    --
+    <small>Topic: {{ message.name }}</small>
+    --
+    <small>Time: {{ message.sent_at }}</small>
+    --
+    <small>Likes: {{ message.like_count }}</small>
+    
+    <form action="{{ url_for('like', message_id=message.id) }}" method="POST">
+        <input type="submit" value="Like">
+    </form> 
+    <hr>
+{% endfor %}

@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="./static/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<div class ="header">
+<h1>Convo App</h1>
+</div>
+<div class ="content">
+{% if session.user_id %}
+    You are logged in.
+    {% if user_is_admin %}
+        <a href="/new">Send message</a> | <a href="/topic">Create new topic</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% else %}
+        <a href="/new">Send message</a> | <a href="/">Return to homepage</a> | <a href="/logout">Log out</a>
+    {% endif %}
+{% else %}
+    <a href="/login">Log in</a>
+{% endif %}
+</div>
+<hr>
+<div class ="lowercontent">
+    Send message
+</div>
+<p>
+
+<div class ="forms">
+    <form action="/send" method="POST">
+        Topic: <br>
+        <select name="topic_name">
+            {% for topic in topics %}
+            <option value="{{ topic.name }}">{{ topic.name }}</option>
+            {% endfor %}
+        </select>
+    <br>
+    <br>
+    Message: <br>
+    <textarea name="content" rows="3" cols="30"></textarea>
+    <p>
+    <input type="submit" value="Send">
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}">
+    </form>
+</div>
