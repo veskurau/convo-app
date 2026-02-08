@@ -30,13 +30,9 @@ To run this application locally, follow these steps.
  - Python 3.10 or newer
  - SQLite3
 
-**2)** Clone/Unzip the project to your computer and navigate to the folder:
+**2)** Clone/Unzip the project to your computer and navigate to the root folder
 
-```bash
-cd convo-main
-```
-
-**3)** Create an *.env*-file to the convo-main folder and add the following. Use the absolute path to the database file to ensure the application finds it correctly (hint: you can use terminal command `pwd` to find you absolute path in Linux/macOS, and in Windows command `echo %cd%`). Edit the .env file: 
+**3)** Create an *.env*-file to the root folder and add the following. Use the absolute path to the database file to ensure the application finds it correctly (hint: you can use terminal command `pwd` to find you absolute path in Linux/macOS, and in Windows command `echo %cd%`). Edit the .env file: 
 
 In Linux/macOS:
 ```bash
